@@ -161,9 +161,11 @@ textarea {
 }
 
 .main-app {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .topbar {
@@ -173,6 +175,7 @@ textarea {
   justify-content: space-between;
   align-items: center;
   padding: 0 16px;
+  gap: 12px;
 }
 
 .brand {
@@ -192,6 +195,8 @@ textarea {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   padding: 12px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .panel {
@@ -209,12 +214,25 @@ textarea {
   border-bottom: 1px solid var(--border);
   font-size: 13px;
   color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel--source {
+  min-height: 0;
+}
+
+.panel--source .panel-title,
+.panel--source .panel-actions {
+  flex-shrink: 0;
 }
 
 .editor-wrap {
   display: flex;
-  min-height: 330px;
+  min-height: 0;
   flex: 1;
+  overflow: hidden;
 }
 
 .line-numbers {
@@ -238,6 +256,9 @@ textarea {
   font-family: var(--mono);
   font-size: 14px;
   line-height: 1.6;
+  overflow-y: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
 }
 
 .panel-actions {
@@ -247,12 +268,41 @@ textarea {
   gap: 10px;
 }
 
+/* AI panel: header + scrollable results + fixed input */
+.panel--ai {
+  min-height: 0;
+}
+
+.panel--ai .panel-title,
+.panel--ai .chat-input-wrap {
+  flex-shrink: 0;
+}
+
 .chat-area {
   padding: 12px;
-  overflow: auto;
-  display: grid;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
   flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2a3535 transparent;
+}
+
+.chat-area::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+  background: #2a3535;
+  border-radius: 8px;
+}
+
+.chat-area::-webkit-scrollbar-thumb:hover {
+  background: #3a4848;
 }
 
 .message-card {
@@ -301,5 +351,10 @@ textarea {
 @media (max-width: 980px) {
   .workspace {
     grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .panel--ai {
+    min-height: 0;
   }
 }

@@ -9,6 +9,7 @@ import {
 import AuthModal from "./components/AuthModal";
 import LandingPage from "./components/LandingPage";
 import MainDebugger from "./components/MainDebugger";
+import { ChatProvider } from "./context/ChatContext";
 import { auth, githubProvider, googleProvider } from "./firebase";
 
 export default function App() {
@@ -68,7 +69,11 @@ export default function App() {
   }
 
   if (user) {
-    return <MainDebugger user={user} onLogout={() => signOut(auth)} />;
+    return (
+      <ChatProvider user={user}>
+        <MainDebugger user={user} onLogout={() => signOut(auth)} />
+      </ChatProvider>
+    );
   }
 
   return (
